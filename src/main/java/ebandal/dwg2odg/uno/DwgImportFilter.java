@@ -167,7 +167,15 @@ public class DwgImportFilter extends WeakBase implements XFilter, XImporter, XIn
                 return false;
             }
 
-            showStatus("완료: " + dwgPath.getFileName() + " (" + profile.getMode() + ", " + conv.elapsedMs + "ms)");
+            if (conv.notice != null) {
+                if (conv.previewOnly) {
+                    UnoDialogs.showInfo(context, targetDocument, conv.notice);
+                } else {
+                    LOG.info("partly drawn: " + conv.notice);
+                }
+            }
+            showStatus("완료: " + dwgPath.getFileName() + " (" + profile.getMode() + ", " + conv.elapsedMs + "ms)"
+                    + (conv.previewOnly ? " - 미리보기 이미지" : ""));
             LOG.info("DWG import completed: " + dwgPath);
             return true;
         } catch (Throwable t) {

@@ -4,12 +4,14 @@
 
 package ebandal.dwg2odg.adapter;
 
+import io.dwg.api.DwgDocument;
 import io.dwg.api.DwgReader;
 import io.dwg.render.DocumentDrawing;
 import io.dwg.render.Renderer;
 import io.dwg.render.model.Drawing;
 
 import java.awt.Color;
+import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -43,6 +45,10 @@ public final class DwgSvgConverter {
         public final int decoded;
         public final int failedToDecode;
         public final String error;
+        /** Something the user should know about a drawing that did open: what could not be drawn, or that a preview is shown. */
+        public String notice;
+        /** The drawing showed nothing, so the preview image saved in the DWG was used instead. */
+        public boolean previewOnly;
 
         Result(boolean ok, Path svgPath, long elapsedMs, int entities, int decoded, int failedToDecode, String error) {
             this.ok = ok;
@@ -112,20 +118,42 @@ public final class DwgSvgConverter {
                 .timeout(Duration.ofSeconds(timeoutSeconds));
         // the objects go straight into the drawing as they are read: the document is not kept
         DocumentDrawing.Builder builder = new DocumentDrawing.Builder().keepObjects(false);
-        reader.stream(dwgPath, builder);
+        UnsupportedTally tally = new UnsupportedTally(builder);
+        DwgDocument doc = reader.stream(dwgPath, tally);
         Drawing drawing = builder.build();
+        String unsupported = tally.describe();
 
         Renderer renderer = newRenderer(drawing);
-        if (renderer.imageSizeOf(drawing) == null) {
-            return new Result(false, outSvgPath, elapsed(start), drawing.entityCount, drawing.decodedCount,
-                    drawing.failedCount, "도면에 그릴 수 있는 개체가 없습니다.");
-        }
-        String svg = renderer.renderSvg(drawing);
         Path parent = outSvgPath.getParent();
         if (parent != null) Files.createDirectories(parent);
+        if (renderer.imageSizeOf(drawing) == null) {
+            String why = unsupported.isEmpty()
+                    ? "도면에 그릴 수 있는 개체가 없습니다."
+                    : "도면에 그릴 수 있는 개체가 없습니다. 아직 지원하지 않는 개체만 있습니다: " + unsupported + ".";
+            BufferedImage preview = PreviewFallback.image(doc == null ? null : doc.preview());
+            if (preview == null) {
+                return new Result(false, outSvgPath, elapsed(start), drawing.entityCount, drawing.decodedCount,
+                        drawing.failedCount, why);
+            }
+            String[] note = unsupported.isEmpty()
+                    ? new String[] {"DWG 에 저장된 미리보기 이미지입니다. 도면에 그릴 수 있는 개체가 없습니다."}
+                    : new String[] {"DWG 에 저장된 미리보기 이미지입니다 (dwg2odg 가 그린 것이 아님).",
+                                    "아직 지원하지 않는 개체: " + unsupported};
+            Files.write(outSvgPath, PreviewFallback.svg(preview, note).getBytes(StandardCharsets.UTF_8));
+            Result r = new Result(true, outSvgPath, elapsed(start), drawing.entityCount, drawing.decodedCount,
+                    drawing.failedCount, null);
+            r.previewOnly = true;
+            r.notice = why + "\n\n대신 DWG 에 저장된 미리보기 이미지를 넣었습니다.";
+            return r;
+        }
+        String svg = renderer.renderSvg(drawing);
         Files.write(outSvgPath, svg.getBytes(StandardCharsets.UTF_8));
-        return new Result(true, outSvgPath, elapsed(start), drawing.entityCount, drawing.decodedCount,
+        Result r = new Result(true, outSvgPath, elapsed(start), drawing.entityCount, drawing.decodedCount,
                 drawing.failedCount, null);
+        if (!unsupported.isEmpty()) {
+            r.notice = "아직 지원하지 않는 개체는 빠져 있습니다: " + unsupported + ".";
+        }
+        return r;
     }
 
     static Renderer newRenderer(Drawing drawing) {

@@ -30,6 +30,17 @@ public final class UnoDialogs {
 
     public static void showError(XComponentContext context, XComponent doc, String message) {
         LOG.warning(message);
+        showBox(context, doc, com.sun.star.awt.MessageBoxType.ERRORBOX, "DWG 오류", message);
+    }
+
+    /** An information box: the drawing opened, but the user should know something about it. */
+    public static void showInfo(XComponentContext context, XComponent doc, String message) {
+        LOG.info(message);
+        showBox(context, doc, com.sun.star.awt.MessageBoxType.INFOBOX, "DWG 가져오기", message);
+    }
+
+    private static void showBox(XComponentContext context, XComponent doc, com.sun.star.awt.MessageBoxType type,
+            String title, String message) {
         try {
             XWindowPeer peer = getParentPeer(context, doc);
             if (peer == null || context == null) return;
@@ -38,11 +49,7 @@ public final class UnoDialogs {
             Object toolkitObj = mcf.createInstanceWithContext("com.sun.star.awt.Toolkit", context);
             XMessageBoxFactory mbf = UnoRuntime.queryInterface(XMessageBoxFactory.class, toolkitObj);
             if (mbf == null) return;
-            XMessageBox box = mbf.createMessageBox(peer,
-                    com.sun.star.awt.MessageBoxType.ERRORBOX,
-                    (short) MessageBoxButtons.BUTTONS_OK,
-                    "DWG 오류",
-                    message);
+            XMessageBox box = mbf.createMessageBox(peer, type, (short) MessageBoxButtons.BUTTONS_OK, title, message);
             if (box != null) box.execute();
         } catch (Throwable t) {
             LOG.warning("Dialog failed: " + t.getMessage());
