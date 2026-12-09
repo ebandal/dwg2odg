@@ -1,0 +1,3 @@
+[submodule "lib/jDwgParser"]
+	path = lib/jDwgParser
+	url = https://github.com/ebandal/jDwgParser.git

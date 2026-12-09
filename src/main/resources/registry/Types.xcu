@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oor:component-data oor:name="Types" oor:package="org.openoffice.TypeDetection"
+    xmlns:oor="http://openoffice.org/2001/registry"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <node oor:name="Types">
+    <node oor:name="drawing_dwg" oor:op="replace">
+      <prop oor:name="DetectService">
+        <value>ebandal.dwg2odg.uno.DwgImportFilter</value>
+      </prop>
+      <prop oor:name="URLPattern"/>
+      <prop oor:name="Extensions">
+        <value>dwg</value>
+      </prop>
+      <prop oor:name="MediaType"/>
+      <prop oor:name="Preferred">
+        <value>true</value>
+      </prop>
+      <prop oor:name="PreferredFilter">
+        <value>dwg2odg_DwgImport</value>
+      </prop>
+      <prop oor:name="UIName">
+        <value>AutoCAD Drawing (DWG)</value>
+      </prop>
+      <prop oor:name="ClipboardFormat"/>
+    </node>
+  </node>
+</oor:component-data>

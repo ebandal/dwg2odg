@@ -1,0 +1,15 @@
+﻿/target/
+/tools/test/junit-platform-console-standalone-*.jar
+*.log
+
+# LibreOffice UNO jars (MPL-2.0): copy from your LibreOffice install, do not commit
+/lib/lo/
+
+# Drawing samples: provenance unknown, keep local only (manifest.csv lists them)
+/src/test/resources/samples/**/*.dwg
+/src/test/resources/samples/**/*.odg
+/*.dwg
+/*.odg
+
+# Internal planning and contract drafts: keep local only
+/doc/

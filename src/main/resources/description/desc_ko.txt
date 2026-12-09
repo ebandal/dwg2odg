@@ -1,0 +1,7 @@
+DWG 파일을 jDwgParser로 SVG 변환 후 LibreOffice Draw로 가져옵니다.
+오프라인/로컬 처리만 수행합니다.
+
+개인 사용과 수업용(교수·학습)은 무료이며, 기업·공공기관·연구기관·비영리단체 등
+기관의 사용에는 라이선스가 필요합니다(LICENSING.md 참고).
+dwg2odg 라이선스에는 dwg2odg를 통한 jDwgParser 사용권이 포함되어 있어 따로 구매할 필요가 없습니다.
+DWG 및 AutoCAD는 Autodesk, Inc.의 상표이며, 본 확장은 Autodesk와 관련이 없습니다.

@@ -1,0 +1,7 @@
+Imports DWG files into LibreOffice Draw by converting them to SVG via jDwgParser.
+Offline/local processing only.
+
+Free for personal and classroom use; organizations, including companies and
+public institutions, need a license (see LICENSING.md).
+A dwg2odg license includes the right to use jDwgParser through dwg2odg.
+DWG and AutoCAD are trademarks of Autodesk, Inc. Not affiliated with Autodesk.

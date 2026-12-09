@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<oor:component-data oor:name="Filter" oor:package="org.openoffice.TypeDetection"
+    xmlns:oor="http://openoffice.org/2001/registry"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <node oor:name="Filters">
+    <node oor:name="dwg2odg_DwgImport" oor:op="replace">
+      <prop oor:name="Flags">
+        <value>IMPORT ALIEN 3RDPARTYFILTER</value>
+      </prop>
+      <prop oor:name="FilterService">
+        <value>ebandal.dwg2odg.uno.DwgImportFilter</value>
+      </prop>
+      <prop oor:name="UIName">
+        <value xml:lang="en-US">AutoCAD DWG (dwg2odg)</value>
+      </prop>
+      <prop oor:name="UserData"/>
+      <prop oor:name="FileFormatVersion">
+        <value>0</value>
+      </prop>
+      <prop oor:name="Type">
+        <value>drawing_dwg</value>
+      </prop>
+      <prop oor:name="TemplateName"/>
+      <prop oor:name="DocumentService">
+        <value>com.sun.star.drawing.DrawingDocument</value>
+      </prop>
+    </node>
+  </node>
+</oor:component-data>
+

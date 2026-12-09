@@ -1,0 +1,3 @@
+﻿id,rel_path,source,dwg_version,size_mb,profile,expect,notes
+S_LINE,src/test/resources/samples/smoke/Line.dwg,local-not-committed,2018,0.03,smoke,pass,basic line
+S_CIRCLE,src/test/resources/samples/smoke/circle.dwg,local-not-committed,2018,0.03,smoke,pass,basic circle
