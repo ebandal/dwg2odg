@@ -6,6 +6,7 @@ package ebandal.dwg2odg.uno;
 
 import ebandal.dwg2odg.adapter.DwgClassifier;
 import ebandal.dwg2odg.adapter.DwgProfile;
+import ebandal.dwg2odg.adapter.DwgSignature;
 import ebandal.dwg2odg.adapter.DwgSvgConverter;
 import ebandal.dwg2odg.adapter.SvgPostProcessor;
 import ebandal.dwg2odg.util.AppConfig;
@@ -13,11 +14,14 @@ import com.sun.star.beans.PropertyValue;
 import com.sun.star.document.XExtendedFilterDetection;
 import com.sun.star.document.XFilter;
 import com.sun.star.document.XImporter;
+import com.sun.star.io.XInputStream;
+import com.sun.star.io.XSeekable;
 import com.sun.star.lang.IllegalArgumentException;
 import com.sun.star.lang.XComponent;
 import com.sun.star.lang.XInitialization;
 import com.sun.star.lang.XServiceInfo;
 import com.sun.star.lib.uno.helper.WeakBase;
+import com.sun.star.uno.UnoRuntime;
 import com.sun.star.uno.XComponentContext;
 
 import java.io.File;
@@ -75,19 +79,45 @@ public class DwgImportFilter extends WeakBase implements XFilter, XImporter, XIn
                 }
             }
         }
+        // Only claim files that start with a DWG version string: LibreOffice may offer any file
+        // to this detector, and claiming it would open e.g. a .java or .json file as a broken DWG.
         if (url != null && !url.trim().isEmpty()) {
             try {
                 Path path = toPath(url);
-                if (path != null && Files.exists(path)) {
-                    LOG.info("DWG detected via URL: " + path);
-                    return "drawing_dwg";
+                if (path != null && Files.isRegularFile(path)) {
+                    if (DwgSignature.matches(path)) {
+                        LOG.info("DWG detected via URL: " + path);
+                        return "drawing_dwg";
+                    }
+                    LOG.fine("not a DWG (signature): " + path);
+                    return "";
                 }
             } catch (Throwable ignored) { }
         }
-        if (inputStream != null) {
+        if (inputStream != null && streamHasDwgSignature(inputStream)) {
+            LOG.info("DWG detected via InputStream");
             return "drawing_dwg";
         }
         return "";
+    }
+
+    /** Reads the first bytes of a UNO input stream and rewinds it, so later readers see the whole file. */
+    private static boolean streamHasDwgSignature(Object stream) {
+        XInputStream in = UnoRuntime.queryInterface(XInputStream.class, stream);
+        if (in == null) return false;
+        XSeekable seek = UnoRuntime.queryInterface(XSeekable.class, stream);
+        try {
+            long start = seek != null ? seek.getPosition() : 0;
+            byte[][] buf = new byte[1][];
+            int n = in.readBytes(buf, DwgSignature.LENGTH);
+            if (seek != null) {
+                seek.seek(start);
+            }
+            return DwgSignature.matches(buf[0], n);
+        } catch (Throwable t) {
+            LOG.log(Level.FINE, "DWG signature check on InputStream failed", t);
+            return false;
+        }
     }
 
     @Override
