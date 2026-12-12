@@ -1,26 +1,26 @@
-﻿﻿# dwg2odg (LibreOffice DWG Import Extension)
+﻿# dwg2odg (LibreOffice DWG Import Extension)
 
-LibreOffice extension that opens DWG drawings in Draw, so they can be viewed, edited and saved as ODF (`.odg`). It reads the drawing with [jDwgParser](https://github.com/ebandal/jDwgParser) (git submodule `jDwgParser`), draws it as SVG (black lines on white) and inserts that into the Draw page. Everything runs inside LibreOffice, offline.
+Open AutoCAD DWG drawings in LibreOffice Draw — view them, edit them, save them as ODF (`.odg`) or export them to PDF. Everything runs inside LibreOffice, offline.
 
-## Requirements
-- LibreOffice with Java enabled (Tools > Options > Advanced). Java 8 or later is enough.
-- To build: Eclipse with the LOEclipse plugin, or VS Code with the Java Extension Development for LibreOffice extension (see [BUILDING.md](BUILDING.md)).
+![A DWG floor plan opened in LibreOffice Draw with dwg2odg](images/screenshot-floor-plan.png)
 
-Nothing else to install or configure: jDwgParser is compiled into the extension.
+![A DWG steel shed with an overhead crane opened in LibreOffice Draw with dwg2odg](images/screenshot-crane.png)
 
-## Build
-dwg2odg is an LOEclipse project (`.unoproject`, `package.properties`). It is built and run from the IDE, the same way on Windows, macOS and Linux:
+<sub>Screenshots: LibreOffice Draw right after opening the DWG, nothing edited. Drawings from [blocks.draftsperson.net](https://blocks.draftsperson.net/) ([sources](images/SOURCES.md)).</sub>
 
-- **Eclipse** with the LOEclipse plugin: Run As > LibreOffice extension.
-- **VS Code** with the Java Extension Development for LibreOffice extension: `Ctrl+Shift+B` builds, `F5` runs and debugs.
-
-Both make `dist/dwg2odg.oxt`, with jDwgParser's source compiled into the extension jar. First time after cloning: `git submodule update --init`. Steps: [BUILDING.md](BUILDING.md).
+dwg2odg reads the drawing with [jDwgParser](https://github.com/ebandal/jDwgParser), draws it as SVG and inserts that into the Draw page. jDwgParser is built into the extension: nothing else to install.
 
 ## Install
-```powershell
-& "C:\Program Files\LibreOffice\program\unopkg.com" add -f dist\dwg2odg.oxt
-```
-Restart LibreOffice afterwards.
+You need LibreOffice with Java turned on: Tools > Options > LibreOffice > Advanced > **Use a Java runtime environment** (Java 8 or later).
+
+1. Download `dwg2odg.oxt` from [Releases](https://github.com/ebandal/dwg2odg/releases/latest).
+2. In LibreOffice, open **Tools > Extensions** (Extension Manager) and click **Add**.
+3. Choose the downloaded `dwg2odg.oxt`. If LibreOffice asks who to install it for, choose **Only for me**.
+4. Read the license, scroll to the end and click **Accept**.
+5. Click **Restart Now** (or close and start LibreOffice again).
+6. Open a DWG with **File > Open**, or drag it onto LibreOffice. It opens in Draw.
+
+To update, add the newer `dwg2odg.oxt` the same way; it replaces the old one. To remove, select dwg2odg in Tools > Extensions and click **Remove**.
 
 ## Settings (optional)
 `%USERPROFILE%\.dwg2odg\dwg2odg.properties` (the log `import_0.log` is in the same folder):
@@ -31,6 +31,14 @@ timeout.seconds=300
 max.memory.mb=0
 ```
 A file that goes past a limit is not opened, and a message says why; LibreOffice keeps running. For very large drawings, give LibreOffice's Java more memory (Tools > Options > Advanced > Parameters, e.g. `-Xmx2g`).
+
+## Build
+dwg2odg is an LOEclipse project (`.unoproject`, `package.properties`). It is built and run from the IDE, the same way on Windows, macOS and Linux:
+
+- **Eclipse** with the LOEclipse plugin: Run As > LibreOffice extension.
+- **VS Code** with the Java Extension Development for LibreOffice extension: `Ctrl+Shift+B` builds, `F5` runs and debugs.
+
+Both make `dist/dwg2odg.oxt`, with jDwgParser's source compiled into the extension jar. First time after cloning: `git submodule update --init`. Steps: [BUILDING.md](BUILDING.md).
 
 ## Test
 Unit tests (`src/test/java`, JUnit 5): run them from the IDE (Eclipse: Run As > JUnit Test; VS Code: Testing view). From a terminal, after the IDE has built the project (classes in `bin/` and `bin-test/`; on macOS and Linux use `:` instead of `;`):
