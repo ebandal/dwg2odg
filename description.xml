@@ -20,7 +20,7 @@
     <OpenOffice.org-minimal-version value="4.0" d:name="LibreOffice 4.0"/>
   </dependencies>
   <registration>
-    <simple-license accept-by="admin" default-license-id="en">
+    <simple-license accept-by="admin" suppress-on-update="true" default-license-id="en">
       <license-text xlink:href="LICENSE" lang="en" license-id="en"/>
     </simple-license>
   </registration>

@@ -1,9 +1,16 @@
-﻿/target/
+# Build output (LOEclipse and the VS Code extension: classes in bin/, the .oxt in dist/)
+/bin/
+/bin-test/
+/build/
+/dist/
+/dwg2odg.jar
+/package.components
+/.ooo-debug/
+# written by LOEclipse for its own use; the .oxt gets a generated manifest
+/META-INF/
+/target/
 /tools/test/junit-platform-console-standalone-*.jar
 *.log
-
-# LibreOffice UNO jars (MPL-2.0): copy from your LibreOffice install, do not commit
-/lib/lo/
 
 # Drawing samples: provenance unknown, keep local only (manifest.csv lists them)
 /src/test/resources/samples/**/*.dwg

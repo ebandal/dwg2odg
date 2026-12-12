@@ -1,0 +1,11 @@
+#UNO project configuration file (LOEclipse; also read by the VS Code extension "Java Extension Development for LibreOffice")
+javaversion=java5
+project.build=build
+project.idl=/idl
+project.implementation=uno
+project.language=Java
+project.ooo=LibreOffice 25.2
+project.prefix=ebandal.dwg2odg
+project.sdk=25.2.5.2
+project.srcdir=/src/main/java
+regclassname=ebandal.dwg2odg.uno.RegistrationHandler
