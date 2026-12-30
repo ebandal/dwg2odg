@@ -1,6 +1,6 @@
 # Sources of the README screenshots
 
-The screenshots show LibreOffice Draw 25.2 (Windows) right after opening the DWG with dwg2odg 0.1.0 (release `dwg2odg.oxt`); nothing was edited in the drawings. The DWG files are not in this repository: the site lets anyone use them, also commercially, but asks not to re-host the files (link to the site instead).
+The screenshots show LibreOffice Draw 25.2 (Windows) right after opening the DWG with dwg2odg (release `dwg2odg.oxt`; the floor plan with 0.1.0, the crane with 0.2.0); nothing was edited in the drawings. The DWG files are not in this repository: the site lets anyone use them, also commercially, but asks not to re-host the files (link to the site instead).
 
 - Terms: https://blocks.draftsperson.net/license/ (checked 2026-11-26: "free to download and free to use – in personal, educational and commercial projects alike", "Re-host the files ... Link to this site instead", "Attribution is never required")
 
