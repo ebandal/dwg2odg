@@ -1,9 +1,10 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <description xmlns="http://openoffice.org/extensions/description/2006"
              xmlns:d="http://openoffice.org/extensions/description/2006"
+             xmlns:lo="http://libreoffice.org/extensions/description/2011"
              xmlns:xlink="http://www.w3.org/1999/xlink">
   <identifier value="ebandal.dwg2odg"/>
-  <version value="0.1.0"/>
+  <version value="0.2.0"/>
   <display-name>
     <name lang="en">DWG to ODG Import (dwg2odg)</name>
     <name lang="ko">DWG to ODG 가져오기 (dwg2odg)</name>
@@ -17,7 +18,7 @@
     <src xlink:href="description/desc_ko.txt" lang="ko"/>
   </extension-description>
   <dependencies>
-    <OpenOffice.org-minimal-version value="4.0" d:name="LibreOffice 4.0"/>
+    <lo:LibreOffice-minimal-version value="24.2" d:name="LibreOffice 24.2"/>
   </dependencies>
   <registration>
     <simple-license accept-by="admin" suppress-on-update="true" default-license-id="en">

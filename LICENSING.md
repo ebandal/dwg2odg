@@ -27,11 +27,11 @@ A person who opens drawings at work for any of these needs the organization's li
 
 ## dwg2odg and jDwgParser: buy one license
 
-dwg2odg converts drawings with [jDwgParser](https://github.com/ebandal/jDwgParser), a separate program with its own license ([lib/jDwgParser/LICENSE](lib/jDwgParser/LICENSE)).
+dwg2odg converts drawings with [jDwgParser](https://github.com/ebandal/jDwgParser), a separate program with its own license ([jDwgParser/LICENSE](jDwgParser/LICENSE)).
 
 **A dwg2odg license includes the right to use jDwgParser through dwg2odg.** An organization that buys a dwg2odg license does not need to buy jDwgParser separately to open and convert drawings in LibreOffice with dwg2odg, whatever kind of organization it is.
 
-That right covers only use through dwg2odg. Running jDwgParser on its own (for example the conversion command or the Java API, on servers or in other software) follows jDwgParser's own license: see its [licensing page](lib/jDwgParser/LICENSING.md).
+That right covers only use through dwg2odg. Running jDwgParser on its own (for example the conversion command or the Java API, on servers or in other software) follows jDwgParser's own license: see its [licensing page](jDwgParser/LICENSING.md).
 
 | You want to | Buy |
 |---|---|
@@ -51,7 +51,7 @@ That right covers only use through dwg2odg. Running jDwgParser on its own (for e
   After the first year you keep using the versions you have. To get new versions, extend updates for 20% of the license price per year (optional).
 - To buy, or to ask for a quote, a tax invoice or a license certificate, email **ebandal@gmail.com** with your organization's name, its kind (company, or government/public/research/nonprofit) and its number of staff.
 - The paid license is granted under a written agreement (Korean); a copy of its terms is sent on request with the quote.
-- jDwgParser commercial license (dwg2odg included): see the jDwgParser [prices](lib/jDwgParser/LICENSING.md#prices).
+- jDwgParser commercial license (dwg2odg included): see the jDwgParser [prices](jDwgParser/LICENSING.md#prices).
 - Shipping dwg2odg or jDwgParser inside a product given to customers (OEM) needs a separate agreement.
 
 ## Third-party software

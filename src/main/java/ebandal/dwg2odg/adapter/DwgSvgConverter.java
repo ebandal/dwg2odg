@@ -124,6 +124,12 @@ public final class DwgSvgConverter {
         String unsupported = tally.describe();
 
         Renderer renderer = newRenderer(drawing);
+        // fonts (.shx, .ttf) and the image files of a drawing are often kept next to it
+        Path folder = dwgPath.toAbsolutePath().getParent();
+        if (folder != null) {
+            renderer.fontFolders.add(folder);
+            renderer.imageFolders.add(folder);
+        }
         Path parent = outSvgPath.getParent();
         if (parent != null) Files.createDirectories(parent);
         if (renderer.imageSizeOf(drawing) == null) {

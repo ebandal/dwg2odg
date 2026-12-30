@@ -22,6 +22,9 @@ You need LibreOffice with Java turned on: Tools > Options > LibreOffice > Advanc
 
 To update, add the newer `dwg2odg.oxt` the same way; it replaces the old one. To remove, select dwg2odg in Tools > Extensions and click **Remove**.
 
+## Pictures and fonts of a drawing
+A DWG keeps only the names of its image files and shape fonts (`.shx`). Put those files in the same folder as the DWG, and dwg2odg uses them. Without them an image is shown as a frame with its file name, and texts are in another font.
+
 ## Settings (optional)
 `%USERPROFILE%\.dwg2odg\dwg2odg.properties` (the log `import_0.log` is in the same folder):
 ```properties
